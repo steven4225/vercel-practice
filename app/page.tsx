@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { FormEvent, useState } from "react";
 import { useChat } from "ai/react";
@@ -22,7 +22,10 @@ export default function HomePage() {
   return (
     <main>
       <h1>Vercel AI SDK Agent Practice</h1>
-      <p>Try: "帮我列出当前项目根目录下的文件"</p>
+      <p>Try one of these:</p>
+      <p>1) 帮我列出当前目录文件</p>
+      <p>2) 把 README.md 索引到长期记忆</p>
+      <p>3) 根据长期记忆总结这个项目目标</p>
       <div className="panel">
         <div className="messages">
           {messages.map((m) => (
