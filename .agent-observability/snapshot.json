@@ -1,0 +1,104 @@
+{
+  "generatedAt": "2026-04-02T08:00:00.000Z",
+  "metrics": [
+    {
+      "metric": "feed_api_p99_ms",
+      "service": "feed-api",
+      "unit": "ms",
+      "labels": { "region": "cn-east" },
+      "points": [
+        { "ts": "2026-04-02T04:00:00.000Z", "value": 232 },
+        { "ts": "2026-04-02T04:30:00.000Z", "value": 244 },
+        { "ts": "2026-04-02T05:00:00.000Z", "value": 258 },
+        { "ts": "2026-04-02T05:30:00.000Z", "value": 589 },
+        { "ts": "2026-04-02T06:00:00.000Z", "value": 702 },
+        { "ts": "2026-04-02T06:30:00.000Z", "value": 667 },
+        { "ts": "2026-04-02T07:00:00.000Z", "value": 643 }
+      ]
+    },
+    {
+      "metric": "feed_api_error_rate",
+      "service": "feed-api",
+      "unit": "%",
+      "labels": { "region": "cn-east" },
+      "points": [
+        { "ts": "2026-04-02T04:00:00.000Z", "value": 0.2 },
+        { "ts": "2026-04-02T04:30:00.000Z", "value": 0.22 },
+        { "ts": "2026-04-02T05:00:00.000Z", "value": 0.33 },
+        { "ts": "2026-04-02T05:30:00.000Z", "value": 1.8 },
+        { "ts": "2026-04-02T06:00:00.000Z", "value": 2.4 },
+        { "ts": "2026-04-02T06:30:00.000Z", "value": 2.2 },
+        { "ts": "2026-04-02T07:00:00.000Z", "value": 1.9 }
+      ]
+    },
+    {
+      "metric": "timeline_cache_hit_rate",
+      "service": "timeline-cache",
+      "unit": "%",
+      "labels": { "region": "cn-east" },
+      "points": [
+        { "ts": "2026-04-02T04:00:00.000Z", "value": 94.1 },
+        { "ts": "2026-04-02T04:30:00.000Z", "value": 93.8 },
+        { "ts": "2026-04-02T05:00:00.000Z", "value": 93.2 },
+        { "ts": "2026-04-02T05:30:00.000Z", "value": 76.8 },
+        { "ts": "2026-04-02T06:00:00.000Z", "value": 72.4 },
+        { "ts": "2026-04-02T06:30:00.000Z", "value": 74.2 },
+        { "ts": "2026-04-02T07:00:00.000Z", "value": 76.1 }
+      ]
+    }
+  ],
+  "logs": [
+    {
+      "ts": "2026-04-02T05:31:08.000Z",
+      "level": "warn",
+      "service": "timeline-cache",
+      "message": "Redis mget timeout on shard-3, wait=180ms",
+      "traceId": "trace_11"
+    },
+    {
+      "ts": "2026-04-02T05:33:44.000Z",
+      "level": "error",
+      "service": "feed-api",
+      "message": "Downstream timeout while waiting ranker profile fetch",
+      "traceId": "trace_12"
+    },
+    {
+      "ts": "2026-04-02T05:36:11.000Z",
+      "level": "warn",
+      "service": "ranker",
+      "message": "Fallback feature path enabled due to cache miss surge",
+      "traceId": "trace_13"
+    },
+    {
+      "ts": "2026-04-02T06:01:51.000Z",
+      "level": "error",
+      "service": "feed-api",
+      "message": "Candidate generation degraded because timeline-cache unavailable",
+      "traceId": "trace_14"
+    }
+  ],
+  "changes": [
+    {
+      "ts": "2026-04-02T05:22:00.000Z",
+      "type": "deploy",
+      "service": "timeline-cache",
+      "summary": "Increase fanout mget batch size from 40 to 120",
+      "actor": "release-bot"
+    },
+    {
+      "ts": "2026-04-02T05:25:00.000Z",
+      "type": "config",
+      "service": "feed-api",
+      "summary": "Lower downstream timeout from 800ms to 450ms",
+      "actor": "oncall"
+    },
+    {
+      "ts": "2026-04-02T06:10:00.000Z",
+      "type": "experiment",
+      "service": "ranker",
+      "summary": "AB#492 boost watch-time weight in rerank",
+      "actor": "ranking-team"
+    }
+  ]
+}
+

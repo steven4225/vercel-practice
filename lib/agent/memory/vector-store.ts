@@ -1,16 +1,18 @@
-import { openai } from "@ai-sdk/openai";
 import { cosineSimilarity, embed } from "ai";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { AGENT_CONFIG } from "../config";
+import { getEmbeddingModelId, getOpenAIProvider } from "../provider";
 import { safePath } from "../security";
 
+// 元数据：类似 Go struct tag 里附带的上下文信息。
 type MemoryMeta = {
   source: string;
   tags: string[];
   createdAt: string;
 };
 
+// 单条向量记录（text + embedding + meta）。
 type MemoryRecord = {
   id: string;
   text: string;
@@ -18,6 +20,7 @@ type MemoryRecord = {
   meta: MemoryMeta;
 };
 
+// 文件持久化结构。当前是最小实现，后续可迁移到 pgvector/lancedb。
 type MemoryStore = {
   version: 1;
   records: MemoryRecord[];
@@ -30,8 +33,6 @@ type SearchResult = {
   meta: MemoryMeta;
 };
 
-const EMBEDDING_MODEL = openai.embedding(AGENT_CONFIG.embeddingModel);
-
 function nowIso() {
   return new Date().toISOString();
 }
@@ -41,6 +42,7 @@ function uid(prefix: string) {
 }
 
 function chunkText(text: string, chunkSize = 1200, overlap = 200) {
+  // 文本切片策略：保留 overlap，降低“切断语义”造成的召回损失。
   const chunks: string[] = [];
   let start = 0;
   while (start < text.length) {
@@ -54,6 +56,7 @@ function chunkText(text: string, chunkSize = 1200, overlap = 200) {
 }
 
 async function ensureStoreFile() {
+  // 初始化存储目录与文件（幂等）。
   const storePath = safePath(AGENT_CONFIG.memoryFile);
   const dir = path.dirname(storePath);
   await fs.mkdir(dir, { recursive: true });
@@ -82,8 +85,11 @@ async function writeStore(store: MemoryStore) {
 }
 
 async function embedText(value: string) {
+  const openai = getOpenAIProvider();
+  const embeddingModel = openai.embedding(getEmbeddingModelId());
+  // embed 是一次远程模型调用，必须 await。
   const { embedding } = await embed({
-    model: EMBEDDING_MODEL,
+    model: embeddingModel,
     value
   });
   return embedding;
@@ -94,6 +100,8 @@ export async function rememberText(input: {
   source?: string;
   tags?: string[];
 }) {
+  // TS 中 input.source?: string 对应 Go 里可选字段的语义；
+  // 使用 ?? 设置默认值，比 || 更安全（不会误伤空字符串）。
   const text = input.text.trim();
   if (!text) {
     throw new Error("Cannot store empty memory.");
@@ -128,6 +136,7 @@ export async function searchMemory(query: string, topK: number = AGENT_CONFIG.me
   if (store.records.length === 0) return [] as SearchResult[];
 
   const qEmbedding = await embedText(q);
+  // 这里是典型 map -> sort -> slice 的函数式管道。
   const ranked = store.records
     .map((record) => ({
       id: record.id,
@@ -151,6 +160,7 @@ export async function indexFileToMemory(filePath: string, maxChars = 12000) {
   }
 
   let indexed = 0;
+  // 顺序写入便于控制速率；后续可改并发批处理提升吞吐。
   for (let i = 0; i < chunks.length; i += 1) {
     await rememberText({
       text: chunks[i],

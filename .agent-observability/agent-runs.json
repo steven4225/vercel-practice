@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "runs": [
+    {
+      "tool": "validate_observability_data",
+      "status": "ok",
+      "inputSummary": "snapshot integrity check",
+      "outputSummary": "{\"generatedAt\":\"2026-04-02T15:06:26.951Z\",\"summary\":{\"metricSeries\":3,\"metricPoints\":21,\"logs\":4,\"changes\":3,\"errors\":0,\"warnings\":0},\"issues\":[]}",
+      "durationMs": 43,
+      "id": "run_1775142386952_any5k1",
+      "createdAt": "2026-04-02T15:06:26.952Z"
+    },
+    {
+      "tool": "validate_observability_data",
+      "status": "ok",
+      "inputSummary": "snapshot integrity check",
+      "outputSummary": "{\"generatedAt\":\"2026-04-04T05:31:52.017Z\",\"summary\":{\"metricSeries\":3,\"metricPoints\":21,\"logs\":4,\"changes\":3,\"errors\":0,\"warnings\":0},\"issues\":[]}",
+      "durationMs": 23,
+      "id": "run_1775280712037_leu13d",
+      "createdAt": "2026-04-04T05:31:52.037Z"
+    },
+    {
+      "tool": "validate_observability_data",
+      "status": "ok",
+      "inputSummary": "snapshot integrity check",
+      "outputSummary": "{\"generatedAt\":\"2026-04-04T05:32:06.698Z\",\"summary\":{\"metricSeries\":3,\"metricPoints\":21,\"logs\":4,\"changes\":3,\"errors\":0,\"warnings\":0},\"issues\":[]}",
+      "durationMs": 4,
+      "id": "run_1775280726701_mmymau",
+      "createdAt": "2026-04-04T05:32:06.701Z"
+    },
+    {
+      "tool": "summarize_agent_runs",
+      "status": "ok",
+      "inputSummary": "limit=200",
+      "outputSummary": "{\"generatedAt\":\"2026-04-04T05:35:18.282Z\",\"totalRuns\":3,\"byTool\":[{\"tool\":\"validate_observability_data\",\"total\":3,\"ok\":3,\"error\":0,\"errorRate\":0,\"avgMs\":23.33,\"p50Ms\":23,\"p95Ms\":43}]}",
+      "durationMs": 52,
+      "id": "run_1775280918286_njmohq",
+      "createdAt": "2026-04-04T05:35:18.286Z"
+    },
+    {
+      "tool": "list_agent_runs",
+      "status": "ok",
+      "inputSummary": "limit=50",
+      "outputSummary": "{\"count\":4,\"runs\":[{\"tool\":\"summarize_agent_runs\",\"status\":\"ok\",\"inputSummary\":\"limit=200\",\"outputSummary\":\"{\\\"generatedAt\\\":\\\"2026-04-04T05:35:18.282Z\\\",\\\"totalRuns\\\":3,\\\"byTool\\\":[{\\\"tool\\\":\\\"validate_observability_data\\\",\\\"total\\\":3,\\\"ok\\\":3,\\\"error\\\":0,\\\"errorRate\\\":0,\\\"avgMs\\\":23.33,\\\"p50Ms\\\":23,\\\"p95Ms\\\":43}]}\",\"durationMs\":52,\"id\":\"run_1775280918286_njmohq\",\"createdAt\":\"2026-04-04T05:35:18.",
+      "durationMs": 9,
+      "id": "run_1775280930808_uv007h",
+      "createdAt": "2026-04-04T05:35:30.809Z"
+    }
+  ]
+}

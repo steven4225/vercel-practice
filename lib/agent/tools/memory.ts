@@ -3,6 +3,8 @@ import { z } from "zod";
 import { AGENT_CONFIG } from "../config";
 import { indexFileToMemory, rememberText, searchMemory } from "../memory/vector-store";
 
+// memory 工具是 Agent 的“长期记忆接口层”。
+// 和文件工具不同：这里操作的是语义索引，不是原始文件系统。
 export const rememberTextTool = tool({
   description:
     "Store durable knowledge into vector memory. Use this for facts, decisions, constraints, and project notes.",
@@ -39,4 +41,3 @@ export const indexFileTool = tool({
     return indexFileToMemory(filePath, maxChars);
   }
 });
-

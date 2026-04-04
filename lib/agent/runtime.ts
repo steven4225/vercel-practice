@@ -1,16 +1,24 @@
-import { openai } from "@ai-sdk/openai";
 import { streamText } from "ai";
 import type { CoreMessage, Message } from "ai";
 import { AGENT_CONFIG } from "./config";
 import { AGENT_SYSTEM_PROMPT } from "./prompt";
+import { ensureModelConfigReady, getChatModelId, getOpenAIProvider } from "./provider";
 import { agentTools } from "./tools";
 
-export function runAgent(messages: CoreMessage[] | Omit<Message, "id">[]) {
+// Agent runtime composition root:
+// wires model provider, prompt, tool registry and loop limits in one place.
+export async function runAgent(messages: CoreMessage[] | Omit<Message, "id">[]) {
+  // Fail fast on provider/model misconfiguration before starting a streamed response.
+  await ensureModelConfigReady();
+  const openai = getOpenAIProvider();
   return streamText({
-    model: openai(AGENT_CONFIG.chatModel),
+    // Model id comes from env config; provider can be OpenAI or compatible gateway.
+    model: openai(getChatModelId()),
     system: AGENT_SYSTEM_PROMPT,
     messages,
+    // Guardrail for runaway tool loops.
     maxSteps: AGENT_CONFIG.maxSteps,
+    // Capability boundary exposed to model.
     tools: agentTools
   });
 }
